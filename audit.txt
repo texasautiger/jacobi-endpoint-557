@@ -1,0 +1,8 @@
+Lean 4.36.0, AFTS 28a1f47482f58a00d91088b7914eacc8bb51e6c1
+Compiler exit code 0. Source: Jacobi557.lean
+
+'TimeScale.Systems.Jacobi557.coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TimeScale.Systems.Jacobi557.principal_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TimeScale.Systems.Jacobi557.corrected_disconjugacy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TimeScale.Systems.Jacobi557.endpoint_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TimeScale.Systems.Jacobi557.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,131 @@
+\documentclass[11pt,letterpaper,reqno]{amsart}
+\usepackage{amssymb}
+\usepackage[textwidth=6in,textheight=9.05in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{proposition}{Proposition}
+\newcommand{\T}{\mathbb T}
+\newcommand{\F}{\mathcal F}
+\title[The endpoint in Jacobi's condition]{The endpoint in Jacobi's condition on a time scale}
+\author{John M. Davis}
+\date{December 11, 2026}
+\hypersetup{pdftitle={The endpoint in Jacobi's condition on a time scale},pdfauthor={John M. Davis}}
+\begin{document}
+\begin{abstract}
+The necessity direction of Bohner and Peterson's Theorem~5.57 requires
+an endpoint correction to Definition~5.56. On $[0,1]\cup\{2\}$ the
+Dirichlet functional is positive definite, yet the principal solution gives
+$D(1)=-1$ in the printed sign test. The integral ends at $1$, whereas
+$D(1)$ uses the jump from $1$ to $2$. We verify this counterexample in
+Lean for the same coefficients and the full admissible class. It realizes
+the endpoint exception identified in the Archive of Formalized Time Scales.
+\end{abstract}
+\maketitle
+
+\section{Which endpoint condition changes?}
+For the self-adjoint matrix equation
+$(PX^\Delta)^\Delta+QX^\sigma=0$, let $X$ be the principal solution at
+$a$, normalized by $X(a)=0$ and $(PX^\Delta)(a)=I$. Here
+$X^\sigma(t)=X(\sigma(t))$, where $\sigma$ is the forward jump on the
+ambient time scale $\T$. All intervals below are taken in $\T$.
+For admissible piecewise $C^1_{\rm rd}$ variations with $u(a)=u(b)=0$,
+the Dirichlet functional is
+\[
+ \F(u)=\int_a^b \bigl((u^\Delta)^*P u^\Delta
+                         -(u^\sigma)^*Q u^\sigma\bigr)\,\Delta t .
+\]
+Positive definiteness means $\F(u)>0$ whenever $u$ is nonzero somewhere on
+$[a,b]$.
+
+Bohner and Peterson's Definition~5.56 requires $X$ to be invertible on
+$(a,b]$ and $D=X(X^\sigma)^{-1}P^{-1}$ to be positive definite on
+$(a,b]^\kappa$. Their Theorem~5.57 asserts that these conditions are
+equivalent to positive definiteness of $\F$ \cite[p.~212]{BP}.
+If $b$ is left dense and right scattered, it survives the $\kappa$
+operation on the interval, but $\sigma(b)>b$. Thus the sign test at $b$
+uses both $P(b)$ and $X(\sigma(b))$. The delta integral ending at $b$
+assigns no weight to the outgoing jump.
+
+Under the Chapter~5 coefficient hypotheses, with $a<b$ and
+$b\in\T^\kappa$, the corrected equivalence proved in AFTS is
+\begin{equation}\label{eq:jacobi}
+ \F>0 \quad\Longleftrightarrow\quad
+ \begin{cases}
+ X(t)\text{ is invertible} & (a<t\le b),\\
+ D(t)\text{ is positive definite} & (a<t<b).
+ \end{cases}
+\end{equation}
+In particular, the endpoint invertibility test remains part of Jacobi's
+condition. AFTS records both the change of sign domain and the example
+below \cite{AFTS}. Here we give the calculation and a formal witness to
+the failure of the printed necessity direction.
+
+\section{A positive functional with a negative endpoint value}
+\begin{proposition}
+Take $\T=[0,1]\cup\{2\}$, $a=0$, $b=1$, and the real scalar coefficients
+$Q=0$, $P(1)=-2$, and $P(t)=1$ for $t\ne1$. Then $\F$ is positive
+definite, $X$ is invertible on $(0,1]$, and $D(1)=-1$.
+\end{proposition}
+\begin{proof}
+The scalar coefficients are Hermitian and $P$ is everywhere invertible.
+The only discontinuity of $P$ and $P^{-1}$ occurs at $1$, a right
+scattered point where both have finite left limits. Thus $P$, $P^{-1}$,
+and $Q$ are rd-continuous. Both endpoints lie in $\T^\kappa=[0,1]$.
+
+On $[0,1)$ the delta derivative is the ordinary derivative (from the
+right at $0$). The interval of integration ends before the jump to $2$, so
+\begin{equation}\label{eq:energy}
+                    \F(u)=\int_0^1 |u'(t)|^2\,dt .
+\end{equation}
+If this integral vanishes, $u$ is constant on each smooth piece.
+Continuity at the partition points and $u(0)=0$ give $u=0$ throughout
+$[0,1]$. This proves positive definiteness.
+
+The normalized solution has $PX^\Delta=1$. Indeed, take $X(t)=t$ on
+$[0,1]$ and use $\sigma(1)=2$ and $\mu(1)=1$ to set
+\[
+ X(2)=X(1)+\mu(1)P(1)^{-1}=1-\tfrac12=\tfrac12.
+\]
+Its quasi-derivative is identically one on $\T^\kappa$, so the equation
+and the normalization both hold. Hence this is the principal solution.
+For $0<t<1$, $\sigma(t)=t$ and $D(t)=1$. At $t=1$ we instead obtain
+\[
+               D(1)=\frac{X(1)}{X(2)P(1)}
+                   =\frac{1}{(1/2)(-2)}=-1 .
+\]
+Since $1$ is left dense, $1\in(0,1]^\kappa$. This last value violates
+Definition~5.56, even though $X(1)=1$ is invertible.
+\end{proof}
+
+\section{Scope of the Lean verification}
+Lean~4.36.0 checked \texttt{Jacobi557.lean} against AFTS revision
+\texttt{28a1f474}. In the namespace \texttt{TimeScale.Systems.Jacobi557},
+the example uses real $1\times1$ matrices. The declaration
+\texttt{coefficients} checks the standing hypotheses and
+\texttt{principal\_eq} identifies the explicit solution with the AFTS
+principal solution on $\T$. The lemma
+\texttt{corrected\_disconjugacy} checks invertibility on $(0,1]$ and the
+strict sign on $(0,1)$, and \texttt{endpoint\_value} computes
+$D(1)=[-1]$.
+
+The aggregate theorem \texttt{counterexample} proves, for these same
+coefficients, positive definiteness in the AFTS admissible class and
+failure of \texttt{Printed556}, which encodes the printed endpoint
+condition. It verifies left density and the forward jump at $1$.
+The Lean proof obtains positivity from the sufficiency implication in
+\eqref{eq:jacobi}. The direct integral calculation \eqref{eq:energy}
+is the paper proof. The audit of the five named declarations reports
+only \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+
+\subsection*{Acknowledgment} OpenAI Codex assisted in developing and
+checking the Lean proof and drafting this note.
+\begin{thebibliography}{2}
+\bibitem{BP} M. Bohner and A. Peterson,
+\emph{Dynamic Equations on Time Scales: An Introduction with Applications},
+Birkh\"auser, Boston, 2001.
+\bibitem{AFTS} Archive of Formalized Time Scales,
+\href{https://github.com/timescales-lean/TimeScales/blob/28a1f47482f58a00d91088b7914eacc8bb51e6c1/TimeScales/Systems/SelfAdjoint/Jacobi.lean#L670}{\emph{Jacobi's condition}},
+revision \texttt{28a1f474}, and
+\href{https://github.com/timescales-lean/TimeScales/blob/28a1f47482f58a00d91088b7914eacc8bb51e6c1/FORMALIZATION_NOTES.md#L687}{Chapter~5 formalization notes},
+items~34--35.
+\end{thebibliography}
+\end{document}
